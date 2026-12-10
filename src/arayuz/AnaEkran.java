@@ -244,7 +244,7 @@ public class AnaEkran extends JFrame {
         panel.add(lblBolge);
 
         // Teslimat yapılabilecek bölgeler
-        String[] bolgeler = {"Kadıköy / Moda", "Ümraniye / Çarşı", "Ataşehir / Merkez", "Beşiktaş / Levent", "Üsküdar / Sahil"};
+        String[] bolgeler = {"Kadıköy / Moda", "Ümraniye / Çarşı", "Ataşehir / Merkez", "Beşiktaş / Levent", "Üsküdar / Sahil", "Çekmeköy / Mimar Sinan"};
         cmbBolge = new JComboBox<>(bolgeler);
         cmbBolge.setFont(kutuFont);
         cmbBolge.setBounds(270, 135, 350, 32);
