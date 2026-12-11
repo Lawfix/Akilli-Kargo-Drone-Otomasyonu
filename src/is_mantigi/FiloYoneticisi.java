@@ -98,11 +98,23 @@ public class FiloYoneticisi {
         // İlk uygun dronu bul
         TeslimatAraci secilenDrone = null;
 
-        // Her drone kendi uçuş şartlarına göre kontrol edilir
-        for (TeslimatAraci drone : droneListesi) {
-            if (drone.ucabilirMi(agirlik, anlikRuzgarHizi)) {
-                secilenDrone = drone;
-                break;
+        // 1. Aşama: Paket 3 kg veya altındaysa önce Hızlı Mini Drone aranır
+        if (agirlik <= 3.0) {
+            for (TeslimatAraci drone : droneListesi) {
+                if (drone.getModel().equals("Hızlı Mini Drone") && drone.ucabilirMi(agirlik, anlikRuzgarHizi)) {
+                    secilenDrone = drone;
+                    break;
+                }
+            }
+        }
+
+        // 2. Aşama: Uygun mini drone yoksa (veya paket 3 kg'dan ağırsa) Ağır Yük Dronu aranır
+        if (secilenDrone == null) {
+            for (TeslimatAraci drone : droneListesi) {
+                if (drone.ucabilirMi(agirlik, anlikRuzgarHizi)) {
+                    secilenDrone = drone;
+                    break;
+                }
             }
         }
 
